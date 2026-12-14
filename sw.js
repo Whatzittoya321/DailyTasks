@@ -1,7 +1,7 @@
-const CACHE = "wochenliste-v1";
+const CACHE = "wochenliste-v3";
 const DATEIEN = [
-  "./", "index.html", "app.js", "logic.js", "manifest.webmanifest",
-  "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
+  "./", "index.html", "app.js", "manifest.webmanifest",
+  "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
 ];
 
 self.addEventListener("install", (e) => {
@@ -18,7 +18,7 @@ self.addEventListener("activate", (e) => {
 
 // Netzwerk zuerst (damit Updates ankommen), bei Offline aus dem Cache.
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {

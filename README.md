@@ -1,34 +1,38 @@
 # Wochenübersicht
 
-Wöchentliche Checkliste mit automatischem Wochenwechsel – als installierbare Web-App (PWA).
-Umsetzung des früheren Google-Apps-Script-Projekts, ohne Google-Konto und ohne Tabellenblatt.
+Wöchentliche Checkliste als installierbare Web-App (PWA, GitHub Pages).
+Die Daten liegen in Ihrer Google-Tabelle (Blatt „Übersicht“), die App spricht über ein Apps-Script mit ihr.
 
-- **Vorherige Woche / Aktuelle Woche** nebeneinander, Überschriften mit Kalenderwoche und Datum
-- **Wochenwechsel** automatisch, sobald die App ab Montag geöffnet wird: aktuelle Woche wird zur vorherigen, Häkchen werden zurückgesetzt
-- Funktioniert offline, Daten bleiben lokal im Browser
-- Sicherung als JSON exportieren/importieren
+## 1. Google-Seite einrichten
 
-## Auf GitHub veröffentlichen
+1. Tabelle öffnen → **Erweiterungen → Apps Script**.
+2. Gesamten Inhalt von `Code.gs` durch `apps-script/Code.gs` aus diesem Paket ersetzen, speichern.
+3. **Projekteinstellungen (Zahnrad) → Skripteigenschaften → Eigenschaft hinzufügen**:
+   Name `API_TOKEN`, Wert = ein langer, zufälliger Code (z. B. 30 Zeichen). Diesen Code gleich merken.
+4. Einmal die Funktion `triggerEinrichten` ausführen (Berechtigungen bestätigen). Das legt den Montags-Trigger an.
+5. **Bereitstellen → Neue Bereitstellung → Typ: Web-App**
+   - Ausführen als: **Ich**
+   - Wer hat Zugriff: **Jeder**
+   - Bereitstellen, die URL (endet auf `/exec`) kopieren.
 
-1. Neues Repository anlegen und diesen Ordnerinhalt in den Branch `main` pushen.
-2. Im Repository: **Settings → Pages → Source: GitHub Actions**.
-3. Nach dem ersten Lauf ist die App unter `https://<benutzer>.github.io/<repository>/` erreichbar.
+Bei späteren Änderungen am Skript: *Bereitstellen → Bereitstellungen verwalten → Bearbeiten → Neue Version*.
+Die URL bleibt dann gleich.
 
-## Installieren
+## 2. App auf GitHub veröffentlichen
 
-- **Chrome/Edge (Desktop, Android):** Button „App installieren“ oder Install-Symbol in der Adressleiste.
-- **iPhone/iPad (Safari):** Teilen → „Zum Home-Bildschirm“.
+Alle Dateien außer `apps-script/` in die Wurzel eines **öffentlichen** Repositorys laden (Branch `main`),
+dann *Settings → Pages → Source: GitHub Actions* (oder *Deploy from a branch → main → / (root)*).
+Die App ist danach unter `https://<benutzer>.github.io/<repository>/` erreichbar.
+
+## 3. Verbinden und installieren
+
+Beim ersten Start die Web-App-URL und den `API_TOKEN` eintragen (Button „Verbindung“).
+Beides wird nur im Browser des jeweiligen Geräts gespeichert, nicht im Repository.
+Installieren: Chrome/Edge über „App installieren“, iPhone über Teilen → Zum Home-Bildschirm.
 
 ## Hinweise
 
-- Anders als der Apps-Script-Trigger (Montag 1 Uhr) kann eine Web-App nicht im Hintergrund laufen. Der Wechsel passiert beim nächsten Öffnen.
-- Wurde mindestens eine ganze Woche ausgelassen, gilt die vorherige Woche als nicht erledigt.
-- Daten gehören zu Browser und Gerät. Zum Umziehen oder als Backup: Export/Import nutzen.
-
-## Lokal testen
-
-```
-python3 -m http.server 8000
-```
-
-Dann `http://localhost:8000` öffnen.
+- Sicherheit: Die URL ist öffentlich erreichbar, geschützt ist sie nur durch den `API_TOKEN`. Teilen Sie ihn nicht.
+- Ohne Internet zeigt die App den zuletzt geladenen Stand, ändern geht nur online.
+- Wochenwechsel: Montags 1 Uhr durch den Trigger, zusätzlich beim Öffnen der App.
+- Neue Aufgaben werden in Spalte A und C der nächsten freien Zeile eingetragen, Häkchen in B und D.
