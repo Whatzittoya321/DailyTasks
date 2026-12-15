@@ -1,6 +1,6 @@
 {
-  "name": "Wochenübersicht",
-  "short_name": "Wochenliste",
+  "name": "DailyTasks",
+  "short_name": "DailyTasks",
   "description": "Wöchentliche Checkliste mit automatischem Wochenwechsel",
   "lang": "de",
   "start_url": "./",
